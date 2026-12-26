@@ -24,4 +24,18 @@ done
 
 ノードの更新はこのリポジトリで `git pull --ff-only` を実行します。モデルやワークフローは同梱していません。
 
+## 起動と更新
+
+`ComfyUI` と `ComfyUI-Custom` を同じ親フォルダに置き、ComfyUI 側の `venv` を使います。ComfyUI のルートで初回のみ次の設定を行います。
+
+```sh
+ln -s ../ComfyUI-Custom/run.sh run.sh
+ln -s ../ComfyUI-Custom/update.sh update.sh
+printf '\n/run.sh\n/update.sh\n' >> "$(git rev-parse --git-path info/exclude)"
+```
+
+- `./run.sh` で起動します。標準では `--listen` により全インターフェースで待ち受けます。このMacだけで使う場合は `./run.sh --listen 127.0.0.1` を実行します。
+- プレビューは自動、Attention は PyTorch を使用します。MPS の CPU フォールバックは `PYTORCH_ENABLE_MPS_FALLBACK=0 ./run.sh` で無効にできます。
+- 本体の更新は ComfyUI を停止し、`develop` で `./update.sh` を実行します。
+
 [本体フォークの変更点と更新手順](CUSTOMIZATIONS.md)
