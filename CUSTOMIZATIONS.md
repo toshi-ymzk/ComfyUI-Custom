@@ -6,6 +6,8 @@
 
 | PR | 元コミット | 変更内容 |
 | --- | --- | --- |
+| [#15902](https://github.com/Comfy-Org/ComfyUI/pull/15902) | `613e7b068a08` | MiniMax H3 VAE の時間方向のゼロ埋めを `torch.cat` に変更。現行の `front` を使い、単一フレームと融合処理の分岐を維持 |
+| [#15926](https://github.com/Comfy-Org/ComfyUI/pull/15926) | `bce857c22116` | 画像のみ、画像とキャプションの両方で、フォルダ内のファイルを名前順に読み込む。Kohya 形式のサブフォルダにも適用 |
 | [#17127](https://github.com/Comfy-Org/ComfyUI/pull/17127) | `914fa9619726`, `096d3c25706e` | Train LoRAのalpha指定と再開時の復元 |
 | [#18563](https://github.com/Comfy-Org/ComfyUI/pull/18563) | `397664f6d284` | バケット学習、複数解像度の学習で潜在表現を変換 |
 
@@ -15,7 +17,7 @@
 
 - LoRA学習の潜在表現変換を検証するテスト、Make Training Dataset の解像度指定
 - Load Image-Text (from Folder) の出力フォルダ対応とキャッシュ更新
-- MiniMax H3 と Wan の MPS 用パディング処理、MiniMax のタイル処理
+- MiniMax H3 の MPS 用タイル処理（連続配置とキャッシュ解放）、Wan の MPS 用パディング処理
 - MPS 利用時にメッシュのベイクを CPU で実行し、BVH 探索中のキャンセルに対応
 
 ## 更新
